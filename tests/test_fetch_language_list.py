@@ -45,14 +45,9 @@ def github(monkeypatch, tmp_path):
     return state
 
 
-def test_failed_fetch_returns_empty_and_writes_no_cache(github):
-    github.fail_on = {1}
-    assert fetch.fetch_language_list() == []
-    assert not github.cache_file.exists()
-
-
-def test_failure_on_a_later_page_returns_empty_and_writes_no_cache(github):
-    github.fail_on = {2}
+@pytest.mark.parametrize("failing_page", [1, 2], ids=["first page", "later page"])
+def test_failed_fetch_returns_empty_and_writes_no_cache(github, failing_page):
+    github.fail_on = {failing_page}
     assert fetch.fetch_language_list() == []
     assert not github.cache_file.exists()
 
