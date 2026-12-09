@@ -1,0 +1,24 @@
+unimorph-backend-eee
+Copyright 2026 sadov
+
+This product includes data from the UniMorph project
+(https://unimorph.github.io/), used under the Creative Commons
+Attribution-ShareAlike 3.0 Unported License (CC BY-SA 3.0).
+
+  src/unimorph_backend_eee/data/ell.tsv — Modern Greek morphological data
+  src/unimorph_backend_eee/data/grc.tsv — Ancient Greek morphological data
+  src/unimorph_backend_eee/data/lat.tsv — Latin morphological data
+  src/unimorph_backend_eee/data/rus.tsv — Russian morphological data
+  src/unimorph_backend_eee/data/spa.tsv — Spanish morphological data
+  src/unimorph_backend_eee/data/tur.tsv — Turkish morphological data
+  src/unimorph_backend_eee/data/noun-tags.tsv — noun tags made from the UniMorph tag set
+  src/unimorph_backend_eee/data/adj-tags.tsv — adjective tags made from the UniMorph tag set
+
+UniMorph datasets are derived from Wiktionary
+(https://www.wiktionary.org/), © Wiktionary contributors,
+licensed under CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/).
+
+UniMorph citation:
+  Batsuren et al. (2022). UniMorph 4.0: Universal Morphology.
+  In Proceedings of LREC 2022.
+  https://unimorph.github.io/

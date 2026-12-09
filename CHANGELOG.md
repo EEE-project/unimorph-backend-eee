@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 - 2026-12-10
+- Added a `NOTICE` file with the attribution of the bundled UniMorph data (the six language files and the two tag tables in `src/unimorph_backend_eee/data/`), its Wiktionary origin and the UniMorph citation.
+- The warning for an Ancient Greek verb names UniMorph. It no longer names `unimorph_inflect`, a module this package does not use.
+- Changed: `analyze()` and `list_lemmas()` take a `language` argument. Without it they use the language the instance was built with, as before.
+- Changed: `inflect()` gives an explicit `language` argument precedence over the language the instance was built with. Before, the built language won.
+
 ## 1.0.5 - 2026-10-20
 - `fetch_language_list()` no longer caches a failed fetch. A network error used to end the paging loop, and the
   function then wrote `languages.json` anyway, with the current time and an empty list (or a partial one after a

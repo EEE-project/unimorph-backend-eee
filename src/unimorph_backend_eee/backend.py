@@ -208,7 +208,7 @@ class UniMorphBackend:
         self._language = language
 
     def inflect(self, lemma: str, features: dict | str, pos: str, **_kw) -> set[str]:
-        language = self._language or _kw.get("language", "")
+        language = _kw.get("language") or self._language
         if not language or language not in LANGUAGE_CODE_MAP:
             raise UnsupportedLanguageError(language or "<no language>")
 
@@ -224,7 +224,7 @@ class UniMorphBackend:
         # grc/verb is not supported by UniMorph
         if unimorph_code == "grc" and pos == "verb":
             logger.warning(
-                "UniMorphBackend called for grc/verb — unimorph_inflect does not "
+                "UniMorphBackend called for grc/verb — UniMorph does not "
                 "support Ancient Greek verbs; use AncientGreekBackend instead"
             )
             raise PosNotSupportedError(pos)
@@ -243,8 +243,8 @@ class UniMorphBackend:
 
         return {f for f in results if f and f not in {"UNK", "—"}}
 
-    def list_lemmas(self, pos: str) -> list[str]:
-        language = self._language
+    def list_lemmas(self, pos: str, language: str | None = None) -> list[str]:
+        language = language or self._language
         if not language or language not in LANGUAGE_CODE_MAP:
             return []
         pos_token = _POS_TOKEN.get(pos)
@@ -260,7 +260,7 @@ class UniMorphBackend:
             lemmas = {l for l in lemmas if l.endswith(("ω", "ώ", "μαι"))}
         return sorted(lemmas)
 
-    def analyze(self, form: str) -> list[dict]:
+    def analyze(self, form: str, language: str | None = None) -> list[dict]:
         """Reverse lookup: candidate (lemma, pos, UD features) analyses for a surface form.
 
         Inverts the same (lemma, tag) -> forms index inflect() reads (see
@@ -271,11 +271,10 @@ class UniMorphBackend:
         unrecognized leading token is skipped, matching tag_to_ud()'s own
         "unrecognised POS -> {}" convention.
 
-        Returns [] if no language is bound to this instance (matches
-        list_lemmas()'s same requirement -- see its own body) or the form
-        matches nothing.
+        ``language`` names the dataset. Without it, the language the instance
+        was built with is used. Returns [] if neither is set or the form matches nothing.
         """
-        language = self._language
+        language = language or self._language
         if not language or language not in LANGUAGE_CODE_MAP:
             return []
         unimorph_code = LANGUAGE_CODE_MAP[language]

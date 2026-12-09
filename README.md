@@ -78,6 +78,16 @@ forms = backend.inflect("歌う", {"Tag": "PRS;IPFV"}, "verb", language="jpn")
 `register_language()` is idempotent — subsequent calls return the cached index.
 Downloaded TSVs are stored in `~/.cache/eee/unimorph-backend-eee/`.
 
+### Language per call
+
+`analyze()`, `list_lemmas()` and `inflect()` take `language=` on each call. An explicit `language=` wins over the language the instance was built with. A bare `UniMorphBackend()` has no language, so `analyze()` and `list_lemmas()` return `[]` unless you pass one.
+
+```python
+backend = UniMorphBackend()
+backend.analyze("άγω", language="el")       # same result as UniMorphBackend("el").analyze("άγω")
+backend.list_lemmas("verb", language="el")  # verb lemmas in Modern Greek
+```
+
 
 ## Bundled coverage
 

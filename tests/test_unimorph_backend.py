@@ -29,7 +29,7 @@ def test_grc_verb_emits_warning(backend, caplog):
     with caplog.at_level(logging.WARNING):
         with pytest.raises(PosNotSupportedError):
             backend.inflect("λύω", VERB_FEATURES, "verb", language="grc")
-    assert any("grc" in r.message and "verb" in r.message for r in caplog.records)
+    assert any("UniMorph does not support Ancient Greek verbs" in r.message for r in caplog.records)
 
 
 def test_ell_unsupported_pos_raises(backend):
@@ -452,9 +452,7 @@ def test_get_tags_adj_3term_fem_slot_populated_grc(backend):
 
 
 # --- analyze() ---
-# Needs a language bound at construction (self._language), like list_lemmas() --
-# there is no per-call language= kwarg, so the bare `backend` fixture (which
-# every inflect() test above passes language= to directly) doesn't apply here.
+# Takes language= per call, or the language bound at construction (self._language).
 
 def test_analyze_verb_ell_real_roundtrip():
     """άγω PRS.1SG.IND generates 'άγω'; analyzing it back finds the verb reading."""
@@ -487,8 +485,7 @@ def test_analyze_unknown_form_returns_empty_list():
 
 
 def test_analyze_no_language_bound_returns_empty_list():
-    """Matches list_lemmas()'s same requirement: entry-point-instantiated
-    backends (bare UniMorphBackend(), no language) can't resolve a dataset."""
+    """A bare UniMorphBackend() has no dataset: no language= and none bound."""
     assert UniMorphBackend().analyze("άγω") == []
 
 
@@ -497,3 +494,22 @@ def test_analyze_result_features_match_tag_to_ud():
     b = UniMorphBackend("ell")
     for r in b.analyze("άγω"):
         assert r["features"] == tag_to_ud(r["tag"])
+
+
+def test_analyze_takes_language_argument():
+    result = UniMorphBackend().analyze("άγω", language="ell")
+    assert result and result == UniMorphBackend("ell").analyze("άγω")
+
+
+def test_analyze_explicit_language_wins_over_bound_one():
+    assert any(r["lemma"] == "άγω" for r in UniMorphBackend("grc").analyze("άγω", language="ell"))
+
+
+def test_list_lemmas_takes_language_argument():
+    assert "άγω" in UniMorphBackend().list_lemmas("verb", language="ell")
+
+
+def test_inflect_explicit_language_wins_over_bound_one():
+    assert UniMorphBackend("ell").inflect(
+        "puella", {"Case": "Nom", "Number": "Sing"}, "noun", language="la"
+    ) == {"puella"}
