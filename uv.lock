@@ -136,7 +136,7 @@ wheels = [
 
 [[package]]
 name = "eee-project"
-version = "1.23.2"
+version = "1.31.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "anywidget" },
@@ -144,9 +144,9 @@ dependencies = [
     { name = "pyyaml" },
     { name = "tomlkit" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/53/a0/502a394c1ecdad03113d1c9e011538afd9b9c204f30c9bd7e93f8e2a2333/eee_project-1.23.2.tar.gz", hash = "sha256:f0605ee7b32b3ef1fec99b960dfd23f46d150b4d1cc54b75f95d88d55be72dfe", size = 1890131, upload-time = "2026-10-19T21:02:13.328Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/29/1c/b7b52ad371e2283e0832379ecf864643463013056d48c9b00f23484733f9/eee_project-1.31.0.tar.gz", hash = "sha256:f5e84a353eebeef700ab7297bd99ada7a43b69e68de6e1545d287aa951ed80d3", size = 564520, upload-time = "2026-12-10T16:10:19.148Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/b6/62/ff54ed41a4377227d9707e826cdfa4e56b825a0ec28c3625266dc4cc8619/eee_project-1.23.2-py3-none-any.whl", hash = "sha256:d2cdd8039c3a47a5440c5611f12173aa3b91a689321fc8eeece69444744767dd", size = 1593127, upload-time = "2026-10-19T21:02:11.222Z" },
+    { url = "https://files.pythonhosted.org/packages/87/d6/85567469a743b7a531f7eaafd27d74ebf02529df723d226bae7248920bcd/eee_project-1.31.0-py3-none-any.whl", hash = "sha256:723594aa9a932eaa37a3daf03230a12281569dfe23073b6ab1d1134711e56fd4", size = 184266, upload-time = "2026-12-10T16:10:17.584Z" },
 ]
 
 [[package]]
